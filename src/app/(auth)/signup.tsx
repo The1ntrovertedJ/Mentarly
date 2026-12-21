@@ -6,6 +6,7 @@ const signup = () => {
 		<View>
 			<Text>SignUp</Text>
 			<Link href="/(auth)/signin">Sign In</Link>
+			<Link replace href="/">Go to Home</Link>
 		</View>
 	);
 };
