@@ -1,6 +1,6 @@
 import { Link } from 'expo-router';
-import { styled } from 'nativewind';
 import { Text } from 'react-native';
+import { styled } from 'react-native-css';
 import { SafeAreaView as RNSafeAreaView } from 'react-native-safe-area-context';
 import '../../../global.css';
 
