@@ -4,9 +4,9 @@ import { Text, View } from 'react-native';
 const signup = () => {
 	return (
 		<View>
-			<Text>SignUp</Text>
-			<Link href="/(auth)/signin">Sign In</Link>
-			<Link replace href="/">Go to Home</Link>
+			<Text className="font-sans">SignUp</Text>
+			<Link className="font-sans" href="/(auth)/signin">Sign In</Link>
+			<Link className="font-sans" replace href="/">Go to Home</Link>
 		</View>
 	);
 };

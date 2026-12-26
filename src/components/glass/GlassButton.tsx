@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
 		paddingHorizontal: 16,
 		paddingVertical: 12,
 	},
-	label: { color: colors.primary, fontSize: 15, fontWeight: '700' },
+	label: { color: colors.primary, fontSize: 15, fontFamily: 'sans-bold' },
 	lightLabel: { color: '#FFFFFF' },
 	pressed: { transform: [{ scale: 0.97 }] },
 	disabled: { opacity: 0.55 },

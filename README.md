@@ -1,56 +1,64 @@
-# Welcome to your Expo app 👋
+# Mentarly
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+<p align="center">
+  <img src="./assets/icons/mentarly-icon.png" width="88" height="88" alt="Mentarly icon, a coral M on a dark rounded square" />
+</p>
 
-## Get started
+Mentarly is a mobile subscription management app built with React Native and Expo. It is designed to give users one place to review recurring subscriptions, understand spending, and manage their account preferences.
 
-1. Install dependencies
+## How it works
 
-   ```bash
-   npm install
-   ```
+The app organizes the main experience into Home, Subscriptions, Insights, and Settings tabs. Account and onboarding screens sit outside the tab navigator. A detail route accepts a subscription ID.
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```mermaid
+flowchart LR
+  Home[Home] --> Subs[Subscriptions]
+  Home --> Insights[Insights]
+  Home --> Settings[Settings]
+  Home --> Details["Subscription details"]
+  Home --> Signup[Sign up]
+  Signup <--> Signin[Sign in]
+  Signup --> Home
+  Home --> Onboarding[Onboarding]
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+The current screens establish the navigation and UI structure. Subscription storage, spending calculations, and authentication are still to be connected.
 
-### Other setup steps
+## Architecture
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Expo Router maps files in `src/app` to screens. Shared UI, theme values, and image assets are kept separate so they can be reused across screens.
 
-## Learn more
+```mermaid
+flowchart TD
+  Routes["Expo Router screens<br/>src/app"] --> Runtime["React Native + Expo"]
+  Routes -.-> UI["Shared UI<br/>src/components"]
+  Routes --> Resources["Theme and assets<br/>constants, src/theme, assets"]
+  UI --> Resources
+  UI --> Runtime
+  Styles["NativeWind · global.css"] -.-> Routes
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+| Location                      | Purpose                                                              |
+| ----------------------------- | -------------------------------------------------------------------- |
+| `src/app/`                    | Route layouts and screens for tabs, account, onboarding, and details |
+| `src/components/`             | Reusable screen and visual components                                |
+| `constants/` and `src/theme/` | Tab definitions, icons, and theme values                             |
+| `assets/` and `global.css`    | Images and shared styling                                            |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Getting started
 
-## Join the community
+Install dependencies and start the Expo development server with Bun.
 
-Join our community of developers creating universal apps.
+```bash
+bun install
+bunx expo start
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Open the project on Android or iOS using a compatible Expo Go installation or a development build. The terminal also offers emulator and web options.
+
+## Checks
+
+```bash
+bunx expo lint
+bunx tsc --noEmit
+```

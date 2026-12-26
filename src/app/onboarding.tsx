@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 const Onboarding = () => {
 	return (
 		<View>
-			<Text>Onboarding</Text>
+			<Text className="font-sans">Onboarding</Text>
 		</View>
 	);
 };

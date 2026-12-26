@@ -33,8 +33,8 @@ export function EmptyState({
 
 const styles = StyleSheet.create({
 	heading: { gap: 5 },
-	title: { color: colors.primary, fontSize: 30, fontWeight: '800', letterSpacing: -1.1 },
-	subtitle: { color: '#586B74', fontSize: 15, lineHeight: 21 },
+	title: { color: colors.primary, fontSize: 30, fontFamily: 'sans-extrabold', letterSpacing: -1.1 },
+	subtitle: { color: '#586B74', fontSize: 15, lineHeight: 21, fontFamily: 'sans-regular' },
 	empty: {
 		flexDirection: 'row',
 		alignItems: 'center',
@@ -54,5 +54,5 @@ const styles = StyleSheet.create({
 		backgroundColor: colors.muted,
 	},
 	emptyCopy: { flex: 1, gap: 3 },
-	emptyTitle: { color: colors.foreground, fontSize: 16, fontWeight: '700' },
+	emptyTitle: { color: colors.foreground, fontSize: 16, fontFamily: 'sans-bold' },
 });
